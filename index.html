@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Rishaban R — Backend & Networking Engineer</title>
+    <meta name="description"
+        content="Backend Developer skilled in Java, Spring Boot, Kafka, Redis, Cassandra, Networking — Zoho intern & full-stack engineer." />
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #0a0e1a;
+            --bg2: #0d1220;
+            --surface: #111827;
+            --surface2: #161d2e;
+            --border: #1e2d45;
+            --border2: #243550;
+            --green: #00ff88;
+            --green-dim: rgba(0, 255, 136, 0.08);
+            --cyan: #00d4ff;
+            --cyan-dim: rgba(0, 212, 255, 0.08);
+            --purple: #7c3aed;
+            --amber: #f59e0b;
+            --text: #e2e8f0;
+            --muted: #64748b;
+            --muted2: #475569;
+            --mono: 'JetBrains Mono', monospace;
+            --sans: 'Inter', sans-serif;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0
+        }
+
+        html {
+            scroll-behavior: smooth
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            overflow-x: hidden
+        }
+
+        /* ── SCROLLBAR ── */
+        ::-webkit-scrollbar {
+            width: 4px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg)
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1e3a5f;
+            border-radius: 2px
+        }
+
+        /* ── NETWORK CANVAS BG ── */
+        #net-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.35
+        }
+
+        /* ── NAV ── */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.1rem 4rem;
+            background: rgba(10, 14, 26, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-logo {
+            font-family: var(--mono);
+            font-size: 0.95rem;
+            color: var(--green);
+            letter-spacing: 0.12em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-logo .prompt {
+            color: var(--muted);
+            font-size: 0.85rem
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem
+        }
+
+        .nav-links a {
+            font-family: var(--mono);
+            font-size: 0.82rem;
+            color: var(--muted);
+            text-decoration: none;
+            letter-spacing: 0.1em;
+            transition: color 0.2s;
+            position: relative;
+            padding-bottom: 2px;
+        }
+
+        .nav-links a::before {
+            content: './';
+            color: var(--green);
+            opacity: 0;
+            transition: opacity 0.2s
+        }
+
+        .nav-links a:hover {
+            color: var(--green)
+        }
+
+        .nav-links a:hover::before {
+            opacity: 1
+        }
+
+        .nav-pip {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            margin-right: 0.4rem;
+            animation: ping 2s infinite;
+            box-shadow: 0 0 8px var(--green);
+        }
+
+        @keyframes ping {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: 0.4;
+                transform: scale(0.7)
+            }
+        }
+
+        /* ── HERO ── */
+        #hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 4rem 4rem;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            font-family: var(--mono);
+            font-size: 0.78rem;
+            color: var(--cyan);
+            background: rgba(0, 212, 255, 0.07);
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            padding: 0.4rem 1rem;
+            border-radius: 2px;
+            margin-bottom: 2rem;
+            letter-spacing: 0.12em;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards 0.2s;
+        }
+
+        .hero-badge .dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--cyan);
+            animation: ping 2s infinite;
+            box-shadow: 0 0 6px var(--cyan);
+        }
+
+        .hero-prompt {
+            font-family: var(--mono);
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin-bottom: 0.8rem;
+            opacity: 0;
+            animation: fadeUp 0.6s ease forwards 0.3s;
+        }
+
+        .hero-prompt span {
+            color: var(--green)
+        }
+
+        .hero-name {
+            font-family: var(--sans);
+            font-size: clamp(4rem, 10vw, 8.5rem);
+            font-weight: 800;
+            line-height: 0.92;
+            letter-spacing: -0.03em;
+            color: #fff;
+            opacity: 0;
+            animation: fadeUp 0.7s ease forwards 0.45s;
+        }
+
+        .hero-name .g {
+            background: linear-gradient(135deg, var(--green) 0%, var(--cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-role {
+            font-family: var(--mono);
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            color: var(--muted);
+            margin-top: 1.5rem;
+            opacity: 0;
+            animation: fadeUp 0.7s ease forwards 0.65s;
+            min-height: 2em;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1em;
+            background: var(--green);
+            vertical-align: middle;
+            margin-left: 2px;
+            animation: blink 1s step-end infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0
+            }
+        }
+
+        .hero-desc {
+            margin-top: 1.8rem;
+            font-size: 1.1rem;
+            color: var(--muted);
+            max-width: 560px;
+            line-height: 1.75;
+            opacity: 0;
+            animation: fadeUp 0.7s ease forwards 0.85s;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 0.7s ease forwards 1.05s;
+        }
+
+        .btn {
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            padding: 0.85rem 2rem;
+            border-radius: 2px;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.22s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: var(--green);
+            color: #000;
+            font-weight: 700;
+        }
+
+        .btn-primary:hover {
+            background: #00ffaa;
+            transform: translateY(-2px);
+            box-shadow: 0 0 24px rgba(0, 255, 136, 0.4);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text);
+            border: 1px solid var(--border2);
+        }
+
+        .btn-ghost:hover {
+            border-color: var(--cyan);
+            color: var(--cyan);
+            transform: translateY(-2px)
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 3.5rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeUp 0.7s ease forwards 1.25s;
+        }
+
+        .stat {
+            border-left: 2px solid var(--green);
+            padding-left: 1.2rem
+        }
+
+        .stat-num {
+            font-family: var(--mono);
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            text-shadow: 0 0 12px rgba(0, 255, 136, 0.3);
+        }
+
+        .stat-label {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+            margin-top: 0.2rem;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(28px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* ── SECTIONS ── */
+        section {
+            padding: 6rem 4rem;
+            position: relative;
+            z-index: 1
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 3.5rem
+        }
+
+        .section-num {
+            font-family: var(--mono);
+            font-size: 0.78rem;
+            color: var(--green);
+            letter-spacing: 0.12em
+        }
+
+        .section-title {
+            font-family: var(--sans);
+            font-size: clamp(2rem, 4.5vw, 3rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: #fff;
+        }
+
+        .section-line {
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+            max-width: 300px
+        }
+
+        /* ── SKILLS ── */
+        #skills {
+            background: var(--bg2)
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .skill-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 1.8rem;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .skill-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--green), var(--cyan));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.35s;
+        }
+
+        .skill-card:hover::before {
+            transform: scaleX(1)
+        }
+
+        .skill-card:hover {
+            border-color: rgba(0, 255, 136, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 255, 136, 0.06);
+        }
+
+        .skill-cat {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            color: var(--green);
+            letter-spacing: 0.15em;
+            margin-bottom: 0.7rem;
+        }
+
+        .skill-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem
+        }
+
+        .tag {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            padding: 0.28rem 0.65rem;
+            background: rgba(30, 45, 69, 0.6);
+            border: 1px solid var(--border);
+            border-radius: 2px;
+            color: var(--muted);
+            letter-spacing: 0.06em;
+            transition: all 0.2s;
+        }
+
+        .tag:hover {
+            border-color: var(--green);
+            color: var(--green)
+        }
+
+        .tag.h {
+            border-color: rgba(0, 212, 255, 0.3);
+            color: var(--cyan)
+        }
+
+        /* ── ARCHITECTURE BLOCK ── */
+        #arch {
+            background: var(--bg);
+            padding: 5rem 4rem
+        }
+
+        .arch-box {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 2rem;
+            font-family: var(--mono);
+            font-size: 0.82rem;
+            color: #6ee7b7;
+            line-height: 2;
+            max-width: 860px;
+            overflow-x: auto;
+            box-shadow: inset 0 0 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .arch-box .c {
+            color: var(--muted)
+        }
+
+        .arch-box .k {
+            color: var(--cyan)
+        }
+
+        .arch-box .v {
+            color: var(--green)
+        }
+
+        .arch-box .w {
+            color: #f8c55a
+        }
+
+        .arch-title {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: var(--muted);
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+        }
+
+        /* ── PROJECTS ── */
+        #projects {
+            background: var(--bg2)
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .project-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+        }
+
+        .project-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 80% 10%, rgba(0, 255, 136, 0.03), transparent 60%);
+            pointer-events: none;
+        }
+
+        .project-card:hover {
+            border-color: rgba(0, 212, 255, 0.25);
+            transform: translateY(-6px);
+            box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(0, 212, 255, 0.08);
+        }
+
+        .project-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.5rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .project-idx {
+            font-family: var(--mono);
+            font-size: 2.4rem;
+            font-weight: 700;
+            color: rgba(30, 45, 69, 0.8);
+            line-height: 1;
+            transition: color 0.3s;
+            flex-shrink: 0;
+        }
+
+        .project-card:hover .project-idx {
+            color: rgba(0, 212, 255, 0.25)
+        }
+
+        .project-lang {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: var(--cyan);
+            letter-spacing: 0.12em;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            flex: 1;
+            line-height: 1.4;
+        }
+
+        .project-lang::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 6px var(--cyan);
+            margin-top: 0.3rem;
+        }
+
+        .project-image {
+            width: calc(100% + 4rem);
+            height: 180px;
+            margin: -2rem -2rem 1.8rem -2rem;
+            background: rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid var(--border);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .project-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.5s ease;
+        }
+
+        .project-card:hover .project-image img {
+            transform: scale(1.03);
+        }
+
+        .project-card h3 {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 0.4rem;
+            letter-spacing: -0.01em
+        }
+
+        .project-sub {
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            color: var(--green);
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.05em
+        }
+
+        .project-features {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem
+        }
+
+        .project-feature {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.6rem;
+            font-size: 0.92rem;
+            color: var(--muted);
+            line-height: 1.6;
+        }
+
+        .project-feature::before {
+            content: '▸';
+            color: var(--green);
+            font-size: 0.7rem;
+            margin-top: 0.22rem;
+            flex-shrink: 0
+        }
+
+        .project-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-top: 1.4rem;
+            padding-top: 1.4rem;
+            border-top: 1px solid var(--border);
+        }
+
+        /* ── MINI PROJECTS ── */
+        .mini-section-header {
+            margin-top: 4rem;
+            margin-bottom: 1.8rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .mini-section-header h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            color: #fff;
+            white-space: nowrap
+        }
+
+        .mini-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 1rem
+        }
+
+        .mini-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 1.3rem;
+            transition: all 0.3s;
+        }
+
+        .mini-card:hover {
+            border-color: rgba(0, 255, 136, 0.2);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+        }
+
+        .mini-num {
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            color: var(--green);
+            letter-spacing: 0.08em;
+            margin-bottom: 0.45rem
+        }
+
+        .mini-card h4 {
+            font-size: 0.98rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.5rem
+        }
+
+        .mini-card p,
+        .mini-card .project-feature {
+            font-size: 0.85rem;
+            color: var(--muted);
+            line-height: 1.55
+        }
+
+        /* ── EXPERIENCE ── */
+        #experience {
+            background: var(--bg)
+        }
+
+        .exp-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            max-width: 900px;
+        }
+
+        .exp-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, var(--green), var(--cyan));
+        }
+
+        .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 0.5rem
+        }
+
+        .exp-company {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.02em
+        }
+
+        .exp-period {
+            font-family: var(--mono);
+            font-size: 0.82rem;
+            color: var(--green);
+            background: var(--green-dim);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            padding: 0.3rem 0.9rem;
+            border-radius: 2px;
+            letter-spacing: 0.08em;
+        }
+
+        .exp-role {
+            font-family: var(--mono);
+            font-size: 0.88rem;
+            color: var(--cyan);
+            letter-spacing: 0.08em;
+            margin-bottom: 1.5rem
+        }
+
+        .exp-points {
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem
+        }
+
+        .exp-point {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            font-size: 1rem;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        .exp-point::before {
+            content: '▸';
+            font-family: var(--mono);
+            color: var(--green);
+            font-size: 0.8rem;
+            margin-top: 0.28rem;
+            flex-shrink: 0
+        }
+
+        /* ── EDUCATION ── */
+        #education {
+            background: var(--bg2)
+        }
+
+        .edu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 1.2rem
+        }
+
+        .edu-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 2rem;
+            transition: all 0.3s;
+        }
+
+        .edu-card:hover {
+            border-color: rgba(0, 212, 255, 0.2);
+            transform: translateY(-4px)
+        }
+
+        .edu-year {
+            font-family: var(--mono);
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--border2);
+            margin-bottom: 0.9rem;
+            transition: color 0.3s
+        }
+
+        .edu-card:hover .edu-year {
+            color: rgba(0, 212, 255, 0.2)
+        }
+
+        .edu-degree {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.35rem
+        }
+
+        .edu-school {
+            font-size: 0.9rem;
+            color: var(--muted);
+            line-height: 1.5;
+            margin-bottom: 0.9rem
+        }
+
+        .edu-score {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: var(--mono);
+            font-size: 0.82rem;
+            color: var(--green);
+            background: var(--green-dim);
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: 2px;
+        }
+
+        /* ── CONTACT ── */
+        #contact {
+            background: var(--bg);
+            position: relative;
+            overflow: hidden
+        }
+
+        .contact-glow {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 255, 136, 0.04) 0%, transparent 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .contact-inner {
+            position: relative;
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center
+        }
+
+        .contact-inner h2 {
+            font-size: clamp(2.2rem, 5vw, 3.8rem);
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -0.03em;
+            margin-bottom: 1rem
+        }
+
+        .contact-inner h2 span {
+            background: linear-gradient(135deg, var(--green), var(--cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .contact-inner p {
+            font-size: 1.05rem;
+            color: var(--muted);
+            margin-bottom: 2.5rem;
+            line-height: 1.7
+        }
+
+        .contact-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 2.5rem
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-family: var(--mono);
+            font-size: 0.85rem;
+            color: var(--muted);
+            text-decoration: none;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            padding: 0.75rem 1.3rem;
+            border-radius: 2px;
+            letter-spacing: 0.06em;
+            transition: all 0.2s;
+        }
+
+        .contact-link:hover {
+            border-color: var(--green);
+            color: var(--green);
+            transform: translateY(-2px);
+            box-shadow: 0 0 16px rgba(0, 255, 136, 0.1)
+        }
+
+        .contact-link svg {
+            width: 14px;
+            height: 14px;
+            fill: currentColor
+        }
+
+        /* ── FOOTER ── */
+        footer {
+            background: var(--bg2);
+            padding: 1.5rem 4rem;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        footer span {
+            font-family: var(--mono);
+            font-size: 0.75rem;
+            color: var(--muted);
+            letter-spacing: 0.08em
+        }
+
+        footer .f-green {
+            color: var(--green)
+        }
+
+        /* ── SCROLL REVEAL ── */
+        .reveal {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.7s ease, transform 0.7s ease
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: none
+        }
+
+        /* ── RESPONSIVE ── */
+        @media(max-width:768px) {
+            nav {
+                padding: 1rem 1.5rem
+            }
+
+            .nav-links {
+                gap: 1.2rem
+            }
+
+            section {
+                padding: 4rem 1.5rem
+            }
+
+            #hero {
+                padding: 7rem 1.5rem 3rem
+            }
+
+            .hero-stats {
+                gap: 1.5rem
+            }
+
+            footer {
+                padding: 1.2rem 1.5rem
+            }
+
+            #arch {
+                padding: 4rem 1.5rem
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NETWORK CANVAS -->
+    <canvas id="net-canvas"></canvas>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-logo">
+            <!-- <div class="nav-pip"></div> -->
+            <span class="prompt"></span>
+        </div>
+        <div class="nav-links">
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section id="hero">
+        <div class="hero-content">
+            <div class="hero-badge">
+                <div class="dot"></div>AVAILABLE FOR BACKEND ROLES
+            </div>
+            <!-- <div class="hero-prompt"><span>$</span> whoami</div> -->
+            <h1 class="hero-name">Rishaban <br><span>R</span></h1>
+            <p class="hero-role" id="typed-role">&nbsp;<span class="cursor"></span></p>
+            <p class="hero-desc">
+                Backend Developer experienced in Core Java, Spring Boot, Servlets, Redis, Kafka, Cassandra and MySQL —
+                passionate about building efficient server-side systems
+            </p>
+            <div class="hero-cta">
+                <a href="#projects" class="btn btn-primary"> VIEW PROJECTS</a>
+                <a href="#contact" class="btn btn-ghost"> GET IN TOUCH</a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-num">6+</div>
+                    <div class="stat-label">PROJECTS</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">1yr</div>
+                    <div class="stat-label">AT ZOHO</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">76%</div>
+                    <div class="stat-label">B.E. CSE</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">20+</div>
+                    <div class="stat-label">MINI APPS</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">500+</div>
+                    <div class="stat-label">Leetcode Problems</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+        <div class="section-header reveal">
+            <span class="section-num">01.&nbsp;</span>
+            <h2 class="section-title">Technical Stack</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-card reveal">
+                <div class="skill-cat">BACKEND CORE</div>
+                <h3>Server-Side </h3>
+                <div class="skill-tags">
+                    <span class="tag h">Core Java</span>
+                    <span class="tag h">Java Servlets</span>
+                    <span class="tag h">Spring Boot</span>
+                    <span class="tag h">Apache Tomcat</span>
+                    <span class="tag h">JSP</span>
+                    <span class="tag h">JDBC</span>
+                    <span class="tag h">REST APIs</span>
+                    <span class="tag h">WebSocket</span>
+                </div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-cat">DISTRIBUTED SYSTEMS</div>
+                <h3>Messaging & Caching</h3>
+                <div class="skill-tags">
+                    <span class="tag h">Apache Kafka</span>
+                    <span class="tag h">Redis</span>
+                    <span class="tag h">Apache Cassandra</span>
+                    <span class="tag h">Message Brokers</span>
+                    <span class="tag h">Event Streaming</span>
+                    <span class="tag h">Session Management</span>
+                </div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-cat">NETWORKING</div>
+                <h3>Network Layer</h3>
+                <div class="skill-tags">
+                    <span class="tag h">TCP/IP</span>
+                    <span class="tag h">HTTP/HTTPS</span>
+                    <span class="tag h">LAN Protocols</span>
+                    <span class="tag h">Load Balancing</span>
+                    <span class="tag h">Proxy Servers</span>
+                    <span class="tag h">WebSocket</span>
+                    <span class="tag h">DNS</span>
+                    <span class="tag h">Sockets</span>
+                </div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-cat">DATABASE</div>
+                <h3>Data Management</h3>
+                <div class="skill-tags">
+                    <span class="tag h">MySQL</span>
+                    <span class="tag h">Cassandra</span>
+                    <span class="tag h">Redis</span>
+                    <span class="tag h">SQL</span>
+                    <span class="tag h">H2</span>
+                    <span class="tag h">Schema Design</span>
+                    <span class="tag h">CRUD</span>
+                </div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-cat">AI & AUTOMATION</div>
+                <h3>AI Agents & Workflows</h3>
+                <div class="skill-tags">
+                    <span class="tag h">MCP Server</span>
+                    <span class="tag h">Claude Skills</span>
+                    <span class="tag h">n8n Workflows</span>
+                    <span class="tag h">OpenAI / Gemini API</span>
+                    <span class="tag h">AI Agents</span>
+                </div>
+            </div>
+            <div class="skill-card reveal">
+                <div class="skill-cat">TOOLS & CONCEPTS</div>
+                <h3>Engineering Practices</h3>
+                <div class="skill-tags">
+                    <span class="tag h">DSA</span>
+                    <span class="tag h">System Design</span>
+                    <span class="tag h">MVC Pattern</span>
+                    <span class="tag h">Git / GitHub</span>
+                    <span class="tag h">OOP</span>
+                    <span class="tag h">Microservices</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- PROJECTS -->
+    <section id="projects">
+        <div class="section-header reveal">
+            <span class="section-num">03.&nbsp;</span>
+            <h2 class="section-title">Projects</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="projects-grid">
+
+            <!-- Nested Group Chat -->
+            <div class="project-card reveal">
+                <div class="project-image">
+                    <img src="chat.png" alt="Project Image">
+                </div>
+                <div class="project-top">
+                    <div class="project-lang">SPRING BOOT · KAFKA · REDIS · CASSANDRA</div>
+                    <div class="project-idx">01</div>
+                </div>
+                <h3>Nested Group Chat App</h3>
+                <div class="project-sub">Real-time Distributed Messaging System</div>
+                <div class="project-features">
+                    <div class="project-feature">Real-time group chat with nested sub-group creation via Spring Boot
+                        REST APIs and WebSocket for live messaging.</div>
+                    <div class="project-feature">Apache Kafka as message broker — high-throughput, low-latency streaming
+                        with guaranteed ordering across groups.</div>
+                    <div class="project-feature">Cassandra for scalable chat history; Redis for session management, user
+                        presence tracking, and fast caching.</div>
+                </div>
+                <div class="project-stack">
+                    <span class="tag h">Spring Boot</span><span class="tag h">Apache Kafka</span><span
+                        class="tag h">Redis</span><span class="tag h">Cassandra</span><span
+                        class="tag h">WebSocket</span>
+                </div>
+            </div>
+
+            <!-- Inaiyam LAN Chat -->
+            <div class="project-card reveal">
+                <div class="project-image">
+                    <img src="lan.jpg" alt="Project Image">
+                </div>
+                <div class="project-top">
+                    <div class="project-lang">JAVA SERVLETS · NETWORKING · LAN</div>
+                    <div class="project-idx">02</div>
+                </div>
+                <h3>Inaiyam</h3>
+                <div class="project-sub">LAN Chat — No Internet Required</div>
+                <div class="project-features">
+                    <div class="project-feature">Real-time LAN chat using JSP and Servlets — multi-user messaging over
+                        local network without internet dependency.</div>
+                    <div class="project-feature">Designed for internal corporate communication over the same subnet;
+                        demonstrates TCP/IP socket programming insight.</div>
+                    <div class="project-feature">Lightweight MySQL persistence for user info and session-based chat
+                        history with server-side session tracking.</div>
+                </div>
+                <div class="project-stack">
+                    <span class="tag h">LAN / TCP-IP</span><span class="tag h">Java Servlets</span><span
+                        class="tag h">JSP</span><span class="tag h">Tomcat</span><span class="tag h">MySQL</span>
+                </div>
+            </div>
+
+            <!-- CodeDrag -->
+            <div class="project-card reveal">
+                <div class="project-image">
+                    <img src="codedrag.png" alt="Project Image">
+                </div>
+                <div class="project-top">
+                    <div class="project-lang">JAVA SERVLETS · JSP · MYSQL</div>
+                    <div class="project-idx">03</div>
+                </div>
+                <h3>CodeDrag</h3>
+                <div class="project-sub">Java Online Compiler & Learning Platform</div>
+                <div class="project-features">
+                    <div class="project-feature">Drag-and-drop interface for visually assembling Java program logic —
+                        HTML/CSS/JS frontend with Servlet backend.</div>
+                    <div class="project-feature">Online compiler via Java Servlets and Runtime.exec() for real-time
+                        server-side code execution.</div>
+                    <div class="project-feature">Added a DSA section with topic-wise code examples to help users learn
+                        and practice algorithms within the platform.</div>
+                </div>
+                <div class="project-stack">
+                    <span class="tag h">Runtime.exec()</span><span class="tag h">Java Servlets</span><span
+                        class="tag h">JSP</span>
+                </div>
+            </div>
+
+            <!-- Train MCP Server -->
+            <div class="project-card reveal">
+                <div class="project-image">
+                    <img src="mcp.png" alt="Project Image">
+                </div>
+                <div class="project-top">
+
+                    <div class="project-lang">CLAUDE · MCP SERVER · JAVA</div>
+                    <div class="project-idx">04</div>
+                </div>
+                <h3>Train MCP Server</h3>
+                <div class="project-sub">AI Agent + Custom Protocol Server</div>
+                <div class="project-features">
+                    <div class="project-feature">Custom MCP server that bridges Claude AI with real-time train
+                        information via a defined request–response protocol.</div>
+                    <div class="project-feature">Claude interprets natural language queries; MCP server handles
+                        execution, API calls, and structured data retrieval.</div>
+                    <div class="project-feature">Features train search, station lookup, and live status tracking
+                        end-to-end Claude server communication.</div>
+                </div>
+                <div class="project-stack">
+                    <span class="tag h">MCP Protocol</span><span class="tag h">Claude AI</span><span
+                        class="tag h">Java</span><span class="tag h">AI Agents</span>
+                </div>
+            </div>
+
+            <!-- Workflow Automation -->
+            <div class="project-card reveal">
+                <div class="project-image">
+                    <img src="n8n.jpg" alt="Project Image">
+                </div>
+                <div class="project-top">
+                    <div class="project-lang">N8N · GEMINI API · OPENAI</div>
+                    <div class="project-idx">05</div>
+                </div>
+                <h3>Workflow Automation</h3>
+                <div class="project-sub">AI Agents & Intelligent Pipelines</div>
+                <div class="project-features">
+                    <div class="project-feature">Calendar Agent, Email AI Agent, Telegram Personal Assistant — all
+                        driven by n8n workflow orchestration.</div>
+                    <div class="project-feature">Research Agent and Payment Reminder Agent using multi-step reasoning
+                        pipelines with Gemini & OpenAI.</div>
+                    <div class="project-feature">Webhook-triggered workflows with conditional branching, retry logic,
+                        and external service integrations.</div>
+                </div>
+                <div class="project-stack">
+                    <span class="tag h">n8n</span><span class="tag h">Gemini API</span><span class="tag h">OpenAI
+                        API</span><span class="tag h">AI Agents</span><span class="tag h">Webhooks</span>
+                </div>
+            </div>
+
+            <!-- Console Apps -->
+            <div class="project-card reveal">
+                <div class="project-image">
+                    <img src="mvc.jpeg" alt="Project Image">
+                </div>
+                <div class="project-top">
+                    <div class="project-lang">CORE JAVA · MVC · OOP</div>
+                    <div class="project-idx">06</div>
+                </div>
+                <h3>Console Applications</h3>
+                <div class="project-sub">MVC Pattern CLI Systems</div>
+                <div class="project-features">
+                    <div class="project-feature">Student Progress Tracker, Employee Management System, Taxi Booking
+                        System and Task Manager.</div>
+                    <div class="project-feature">Classic games: 2048 and Tic-Tac-Toe with minimax logic — all following
+                        strict MVC separation of concerns.</div>
+                    <div class="project-feature">Emphasis on clean architecture, SOLID principles, and maintainable
+                        object-oriented design.</div>
+                </div>
+                <div class="project-stack">
+                    <span class="tag h">Core Java</span><span class="tag h">MVC</span><span
+                        class="tag h">OOP</span><span class="tag h">DSA</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Mini Projects -->
+        <div class="mini-section-header reveal">
+            <h3>// Mini Projects</h3>
+            <div class="section-line"></div>
+        </div>
+        <div class="mini-grid">
+            <div class="mini-card reveal">
+                <div class="mini-num">SERVLETS + JSP</div>
+                <h4>HTTP Request Inspector</h4>
+                <p>Parses and displays request headers, parameters, cookies — client-server protocol deep-dive.</p>
+            </div>
+            <div class="mini-card reveal">
+                <div class="mini-num">SECURITY</div>
+                <h4>SQL Injection Simulator</h4>
+                <p>Demonstrates how unsanitized queries expose databases — shows parameterized query defense.</p>
+            </div>
+            <div class="mini-card reveal">
+                <div class="mini-num">SECURITY</div>
+                <h4>Password Breach Checker</h4>
+                <p>Hashes input and checks against known breach datasets to flag compromised credentials.</p>
+            </div>
+            <div class="mini-card reveal">
+                <div class="mini-num">NETWORKING</div>
+                <h4>Website Uptime Checker</h4>
+                <p>Pings endpoints via HTTP and measures response latency — availability and SLA monitoring.</p>
+            </div>
+            <div class="mini-card reveal">
+                <div class="mini-num">SECURITY</div>
+                <h4>File Integrity Checker</h4>
+                <p>Computes SHA checksums to detect file tampering or corruption — cryptographic integrity.</p>
+            </div>
+            <div class="mini-card reveal">
+                <div class="mini-num">SECURITY</div>
+                <h4>Smart Password Strength</h4>
+                <p>Entropy-based password evaluation with actionable hardening recommendations.</p>
+            </div>
+            <div class="mini-card reveal">
+                <div class="mini-num">NETWORKING</div>
+                <h4>URL Metadata Extractor</h4>
+                <p>Fetches and parses webpage metadata — title, description, open-graph tags via HTTP connection.</p>
+            </div>
+            <div class="mini-card reveal">
+                <div class="mini-num">SERVLETS + JSP</div>
+                <h4>Mini Log Analyzer</h4>
+                <p>Processes server logs to classify ERROR/WARN/INFO messages for rapid diagnostics.</p>
+            </div>
+            <div class="mini-card reveal">
+                <div class="mini-num">SERVLETS + JSP</div>
+                <h4>Secure Login Simulator</h4>
+                <p>Rate-limited auth with brute-force detection — session tokens and attempt tracking.</p>
+            </div>
+            <div class="mini-card reveal">
+                <div class="mini-num">NETWORKING</div>
+                <h4>Robots.txt Analyzer</h4>
+                <p>Fetches and parses crawl rules from robots.txt to understand bot access control directives.</p>
+            </div>
+            <div class="mini-card reveal">
+                <div class="mini-num">CORE JAVA</div>
+                <h4>Mini Search Engine</h4>
+                <p>Inverted index + keyword matching over an in-memory document corpus for ranked retrieval.</p>
+            </div>
+            <div class="mini-card reveal">
+                <div class="mini-num">SERVLETS + JSP</div>
+                <h4>JSON Formatter Tool</h4>
+                <p>Parses and pretty-prints raw JSON payloads — useful for API response debugging workflows.</p>
+            </div>
+            <div class="mini-card reveal">
+                <div class="mini-num">SERVLETS + JSP</div>
+                <h4>Text Similarity Checker</h4>
+                <p>Cosine similarity-based comparison for plagiarism and duplication detection in text corpora.</p>
+            </div>
+            <div class="mini-card reveal">
+                <div class="mini-num">SERVLETS + JSP</div>
+                <h4>Simple Booking System</h4>
+                <p>Slot reservation engine with concurrency-safe allocation to prevent overbooking scenarios.</p>
+            </div>
+            <div class="mini-card reveal">
+                <div class="mini-num">SERVLETS + JSP</div>
+                <h4>Mini Bug Tracker</h4>
+                <p>Issue lifecycle management with priority, status, and assignee tracking via CRUD backend.</p>
+            </div>
+            <div class="mini-card reveal">
+                <div class="mini-num">SERVLETS + JSP</div>
+                <h4>File Duplicate Finder</h4>
+                <p>Hash-based deduplication engine scans a corpus and identifies byte-identical file pairs.</p>
+            </div>
+            <div class="mini-card reveal">
+                <div class="mini-num">SERVLETS + JSP</div>
+                <h4>Random Quote API Viewer</h4>
+                <p>External REST API consumer demonstrating JSON parsing and dynamic server-side rendering.</p>
+            </div>
+            <div class="mini-card reveal">
+                <div class="mini-num">SERVLETS + JSP</div>
+                <h4>Resume Keyword Scanner</h4>
+                <p>Tokenizes resume text and scores keyword alignment against a target job description.</p>
+            </div>
+            <div class="mini-card reveal">
+                <div class="mini-num">SERVLETS + JSP</div>
+                <h4>Email Pattern Generator</h4>
+                <p>Generates probable corporate email formats from name + domain for recon and outreach.</p>
+            </div>
+            <div class="mini-card reveal">
+                <div class="mini-num">SERVLETS + JSP</div>
+                <h4>Simple Chat Simulator</h4>
+                <p>Simulates message exchange loop demonstrating session management and socket-like behavior.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience">
+        <div class="section-header reveal">
+            <span class="section-num">04.&nbsp;</span>
+            <h2 class="section-title">Experience</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="exp-card reveal">
+            <div class="exp-header">
+                <div>
+                    <div class="exp-company">ZOHO Corporation</div>
+                    <div class="exp-role">JAVA FULL STACK DEVELOPMENT (Intern) · Tenkasi</div>
+                </div>
+                <div class="exp-period">2025 → 2026</div>
+            </div>
+            <div class="exp-points">
+                <div class="exp-point">Hands-on full-stack development using Core Java, JDBC, and MySQL — Servlets,
+                    Apache Tomcat, and backend networking fundamentals for production-grade engineering.</div>
+                <div class="exp-point">Acquired practical knowledge of server load balancing using proxy servers and
+                    traffic distribution strategies across application nodes.</div>
+                <div class="exp-point">Built frontend interfaces using HTML, CSS, and JavaScript integrated with servlet
+                    backends — complete end-to-end MVC web applications.</div>
+                <div class="exp-point">Strengthened problem-solving depth via continuous DSA practice and real-time
+                    distributed system design exposure (Kafka, Redis, Cassandra).</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EDUCATION -->
+    <section id="education">
+        <div class="section-header reveal">
+            <span class="section-num">05.&nbsp;</span>
+            <h2 class="section-title">Education</h2>
+            <div class="section-line"></div>
+        </div>
+        <div class="edu-grid">
+            <div class="edu-card reveal">
+                <div class="edu-year">2025</div>
+                <div class="edu-degree">B.E. Computer Science Engineering</div>
+                <div class="edu-school">Anjalai Ammal Mahalingam Engineering College, Thiruvarur</div>
+                <span class="tag h">SCORE · 76% </span>
+            </div>
+            <div class="edu-card reveal">
+                <div class="edu-year">2021</div>
+                <div class="edu-degree">HSC — Class XII</div>
+                <div class="edu-school">St. Marcinas Matriculation Higher Secondary School, Thanjavur</div>
+                <span class="tag h">SCORE · 92% </span>
+            </div>
+            <div class="edu-card reveal">
+                <div class="edu-year">2019</div>
+                <div class="edu-degree">SSLC — Class X</div>
+                <div class="edu-school">St. Marcinas Matriculation Higher Secondary School, Thanjavur</div>
+                <span class="tag h">SCORE · 88% </span>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact">
+        <div class="contact-glow"></div>
+        <div class="contact-inner reveal">
+            <h2>Let's <span>Connect</span></h2>
+            <p>Open to backend roles, full-stack opportunities, and interesting projects. Let's build something
+                meaningful.
+            </p>
+            <div class="contact-links">
+                <a href="mailto:rishirishaban2003@gmail.com" class="contact-link">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z" />
+                    </svg>
+                    rishirishaban2003@gmail.com
+                </a>
+                <a href="tel:+916383389545" class="contact-link">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z" />
+                    </svg>
+                    +91 6383389545
+                </a>
+                <a href="https://github.com" target="_blank" class="contact-link">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.44 9.8 8.2 11.39.6.11.82-.26.82-.58v-2.03c-3.34.73-4.04-1.61-4.04-1.61-.54-1.38-1.33-1.74-1.33-1.74-1.09-.74.08-.73.08-.73 1.2.09 1.84 1.24 1.84 1.24 1.07 1.83 2.8 1.3 3.49 1 .1-.78.42-1.31.76-1.61-2.67-.3-5.47-1.33-5.47-5.93 0-1.31.47-2.38 1.24-3.22-.14-.3-.54-1.52.1-3.18 0 0 1.01-.32 3.3 1.23a11.5 11.5 0 0 1 3-.4c1.02.005 2.04.138 3 .4 2.28-1.55 3.29-1.23 3.29-1.23.64 1.66.24 2.88.12 3.18.77.84 1.23 1.91 1.23 3.22 0 4.61-2.81 5.63-5.48 5.92.43.37.81 1.1.81 2.22v3.29c0 .32.22.7.83.58C20.56 21.8 24 17.3 24 12c0-6.63-5.37-12-12-12z" />
+                    </svg>
+                    GitHub
+                </a>
+                <a href="https://linkedin.com" target="_blank" class="contact-link">
+                    <svg viewBox="0 0 24 24">
+                        <path
+                            d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+                    </svg>
+                    LinkedIn
+                </a>
+            </div>
+            <a href="mailto:rishirishaban2003@gmail.com" class="btn btn-primary">SEND A MESSAGE</a>
+        </div>
+    </section>
+
+
+    <script>
+        // ── NETWORK CANVAS ──
+        const canvas = document.getElementById('net-canvas');
+        const ctx = canvas.getContext('2d');
+        let W, H, nodes = [];
+        function resize() {
+            W = canvas.width = window.innerWidth;
+            H = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', () => { resize(); initNodes(); });
+
+        function initNodes() {
+            nodes = [];
+            const count = Math.floor((W * H) / 18000);
+            for (let i = 0; i < count; i++) {
+                nodes.push({
+                    x: Math.random() * W, y: Math.random() * H,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    vy: (Math.random() - 0.5) * 0.35,
+                    r: Math.random() * 1.8 + 0.6,
+                });
+            }
+        }
+        initNodes();
+
+        function drawNet() {
+            ctx.clearRect(0, 0, W, H);
+            // move
+            nodes.forEach(n => {
+                n.x += n.vx; n.y += n.vy;
+                if (n.x < 0 || n.x > W) n.vx *= -1;
+                if (n.y < 0 || n.y > H) n.vy *= -1;
+            });
+            // edges
+            const maxDist = 160;
+            for (let i = 0; i < nodes.length; i++) {
+                for (let j = i + 1; j < nodes.length; j++) {
+                    const dx = nodes[i].x - nodes[j].x, dy = nodes[i].y - nodes[j].y;
+                    const d = Math.sqrt(dx * dx + dy * dy);
+                    if (d < maxDist) {
+                        const alpha = (1 - d / maxDist) * 0.4;
+                        ctx.beginPath();
+                        ctx.strokeStyle = `rgba(0,212,255,${alpha})`;
+                        ctx.lineWidth = 0.6;
+                        ctx.moveTo(nodes[i].x, nodes[i].y);
+                        ctx.lineTo(nodes[j].x, nodes[j].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+            // dots
+            nodes.forEach(n => {
+                ctx.beginPath();
+                ctx.arc(n.x, n.y, n.r, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(0,255,136,0.7)';
+                ctx.fill();
+            });
+            requestAnimationFrame(drawNet);
+        }
+        drawNet();
+
+        // ── TYPING ANIMATION ──
+        const roles = [
+            'Backend Developer',
+            'Java Engineer',
+        ];
+        let ri = 0, ci = 0, del = false;
+        const el = document.getElementById('typed-role');
+        function type() {
+            const cur = roles[ri];
+            const c = '<span class="cursor"></span>';
+            if (!del) {
+                ci++;
+                el.innerHTML = cur.slice(0, ci) + c;
+                if (ci === cur.length) { setTimeout(() => { del = true; type(); }, 2200); return; }
+            } else {
+                ci--;
+                el.innerHTML = cur.slice(0, ci) + c;
+                if (ci === 0) { del = false; ri = (ri + 1) % roles.length; }
+            }
+            setTimeout(type, del ? 38 : 75);
+        }
+        setTimeout(type, 1500);
+
+        // ── SCROLL REVEAL ──
+        const obs = new IntersectionObserver(
+            entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+            { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
+        );
+        document.querySelectorAll('.reveal').forEach((el, i) => {
+            el.style.transitionDelay = (i % 5) * 0.08 + 's';
+            obs.observe(el);
+        });
+
+        // ── ACTIVE NAV ──
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        window.addEventListener('scroll', () => {
+            let cur = '';
+            sections.forEach(s => { if (window.scrollY >= s.offsetTop - 200) cur = s.id; });
+            navLinks.forEach(a => {
+                a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--green)' : '';
+            });
+        });
+    </script>
+</body>
+
+</html>
